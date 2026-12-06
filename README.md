@@ -4,6 +4,8 @@ This project is a small website presenting the Romanian city of Caracal. It was 
 
 The website is organized into separate pages covering the city's history, culture, facts, public transport and local points of interest. It also includes a quiz and a contact page with visitor information.
 
+Site can be accessed at: https://robikhx.github.io/ITWe_Project2026_lightweight/html/index.html
+
 ## Project pages
 
 - **Home** – introduction to Caracal and links to the main sections.

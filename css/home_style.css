@@ -1,0 +1,226 @@
+/* Home style page */
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                      url("../images/caracal_national_theatre.webp");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero .badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    background-color: var(--general-accent-color1);
+    color: black;
+    font-weight: bold;
+    padding: 0.3rem 1rem;
+    border-radius: 4px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px black;
+}
+
+.hero .hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* Quick Facts */
+.quick-facts {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    background-color: #555;
+    color: white;
+    padding: 1rem 0;
+    align-items: center;
+}
+
+.quick-facts p {
+    flex-basis: 220px;
+    flex-grow: 1;
+    margin: 0.5rem 1rem;
+    padding: 0.5rem;
+    text-align: center;
+    border-left: 2px solid gold;
+}
+
+/* Portal Grid */
+.portal-grid {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "wonders history"
+        "culture transit"
+        "facts quiz";
+    gap: 1.5rem;
+}
+
+
+.portal-grid article {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    overflow: hidden; 
+    background: #fff;
+}
+
+.portal-grid h3 {
+    text-align: center;
+    padding: 0.75rem;
+    background-color: #f4f4f4;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 3s ease;
+}
+
+.portal-grid h3:hover {
+    text-decoration:wavy underline;
+    cursor: pointer;
+}
+/* nth child article */
+.portal-grid article:nth-child(1) h3:hover {
+    background-color: var(--card-accent1);
+}
+.portal-grid article:nth-child(2) h3:hover {
+    background-color: var(--card-accent2);
+}
+.portal-grid article:nth-child(3) h3:hover {
+    background-color: var(--card-accent3);
+}
+.portal-grid article:nth-child(4) h3:hover {
+    background-color: var(--card-accent4);
+}
+.portal-grid article:nth-child(5) h3:hover {
+    background-color: var(--card-accent5);
+}
+.portal-grid article:nth-child(6) h3:hover {
+    background-color: var(--card-accent6);
+}
+
+.portal-grid img {
+    width: 140px;
+    height: auto;
+    padding: 0.75rem;
+    float: left;
+}
+
+.portal-grid p {
+    padding: 0.75rem;
+    text-align: justify;
+    line-height: 1.5;
+}
+
+/* Named areas keep the six landing-page cards in the intended two-column layout. */
+.wondersArticle { grid-area: wonders; }
+.historyArticle { grid-area: history; }
+.cultureArticle { grid-area: culture; }
+.transitArticle { grid-area: transit; }
+.factsArticle { grid-area: facts; }
+.quizArticle { grid-area: quiz; }
+
+.portal-grid .portal-card-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.portal-grid .portal-card-link:focus {
+    outline: 3px solid var(--general-accent-color3);
+    outline-offset: -3px;
+}
+
+/* Responsive home layout — phone defaults */
+.hero {
+    min-height: 42vh;
+    padding: 3.5rem 1rem 2rem;
+}
+.hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+.hero .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.45;
+}
+.hero .badge {
+    top: 0.7rem;
+    right: 0.7rem;
+    font-size: 0.75rem;
+}
+.quick-facts {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.65rem 0.8rem;
+}
+.quick-facts p {
+    flex-basis: auto;
+    margin: 0.3rem 0;
+    border-left: 0;
+    border-bottom: 1px solid gold;
+}
+.portal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "wonders"
+        "history"
+        "culture"
+        "transit"
+        "facts"
+        "quiz";
+    gap: 1rem;
+    margin: 1.5rem auto;
+    padding: 0 0.8rem;
+}
+.portal-grid img {
+    width: min(34%, 125px);
+    max-width: 125px;
+}
+.portal-grid p {
+    font-size: 0.94rem;
+    overflow-wrap: anywhere;
+}
+
+@media only screen and (min-width: 576px) {
+    .hero { min-height: 46vh; }
+    .hero h1 { font-size: 2.7rem; }
+    .quick-facts { flex-direction: row; }
+    .quick-facts p { flex-basis: 220px; border-left: 2px solid gold; border-bottom: 0; }
+    .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "wonders history"
+            "culture transit"
+            "facts quiz";
+        gap: 1.1rem;
+    }
+}
+@media only screen and (min-width: 768px) {
+    .portal-grid { gap: 1.35rem; padding: 0 1rem; }
+    .portal-grid img { width: 140px; }
+}
+@media only screen and (min-width: 992px) {
+    .hero { min-height: 50vh; }
+    .hero h1 { font-size: 3rem; }
+    .hero .hero-subtitle { font-size: 1.2rem; }
+    .portal-grid { gap: 1.5rem; }
+}

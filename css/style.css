@@ -1,0 +1,403 @@
+/* general style */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --header-bg-color: #1b365d;
+    --footer-bg-color: #1b365d;
+    --general-accent-color0: #1b365d;
+    --general-accent-color1: #c59b27;
+    --general-accent-color2: #fef8ea;
+    --general-accent-color3: #c59b27;
+    --general-accent-color4: #8c6b12;
+    --general-accent-color5: #e2e8f0;
+    --general-accent-color6: #f8fafc;
+    --general-accent-color7: #4a5568;
+    --brand-accent: #c59b27;
+    --card-accent1: #fef8ea;
+    --card-accent2: #fef8ea;
+    --card-accent3: #fef8ea;
+    --card-accent4: #fef8ea;
+    --card-accent5: #fef8ea;
+    --card-accent6: #fef8ea;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #2b2b2b;
+    background-color: #fafafa;
+    padding-top: 75px; /* offset for the fixed header */
+}
+
+/* header */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: var(--header-bg-color);
+    box-shadow: 0 2px 5px rgba(10, 10, 10, 0.18)
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-inner img {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+}
+
+header nav li a {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 2px solid #c59b27;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #1b365d;
+    font-weight: bold;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    background-color: #ffffff;
+}
+
+header nav li a:hover {
+    background-color: #c59b27;
+    color: #1b365d;
+}
+
+header nav li a.active {
+    background-color: #c59b27;
+    color: #1b365d;
+    border-color: #c59b27;
+}
+
+/* page intro */
+.page-intro{
+    margin-top: 10px;
+    padding: 1em 5em;
+}
+
+.page-intro h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--general-accent-color0);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+    margin-top: 1rem;
+}
+
+.page-intro h3{
+    font-size: 1.1em;
+    padding-top:0.4em;
+    color:var(--general-accent-color7);
+    font-style: italic;
+    text-align: center;
+
+}
+
+/* footer */
+footer {
+    padding: 1.5rem 2rem;
+    background-color: var(--footer-bg-color);
+    color: #ffffff;
+}
+
+footer nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+footer a {
+    color: #f4d98b;
+    font-weight: bold;
+}
+
+.copyright::before {
+    content: "\00a9 ";
+}
+
+
+/* Shared breadcrumb navigation used on every page. */
+.breadcrumb {
+    max-width: 1100px;
+    margin: 1rem auto 0 auto;
+    padding: 0 1.5rem;
+    color: var(--general-accent-color7);
+    font-size: 1rem;
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 0.5rem;
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    color: #c59b27;
+    font-weight: bold;
+}
+
+.breadcrumb a {
+    color: #1b365d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb .current-page {
+    color: #4a5568;
+}
+
+.breadcrumb ol li:first-child.current-page {
+    color: #1b365d;
+    font-weight: bold;
+}
+
+@media print {
+    header,
+    footer,
+    .breadcrumb {
+        display: none !important;
+    }
+
+    body {
+        padding-top: 0;
+        background: #ffffff;
+        color: #000000;
+    }
+}
+
+/* ==========================================================
+   Responsive layout — mobile first
+   Phone defaults, then tablet (576px / 768px) and desktop.
+   ========================================================== */
+html {
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-width: 320px;
+    width: 100%;
+    overflow-x: hidden;
+    padding-top: 142px;
+}
+
+img, video, iframe, canvas, svg {
+    max-width: 100%;
+}
+
+.header-inner {
+    width: 100%;
+    padding: 0.45rem 0.65rem 0.55rem;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.header-inner img {
+    height: 38px;
+    max-width: 70vw;
+}
+
+header nav {
+    width: 100%;
+}
+
+header nav ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.3rem;
+    width: 100%;
+}
+
+header nav li {
+    min-width: 0;
+}
+
+header nav li a {
+    display: block;
+    width: 100%;
+    padding: 0.35rem 0.1rem;
+    border-width: 1px;
+    border-radius: 14px;
+    font-size: clamp(0.68rem, 2.8vw, 0.8rem);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.page-intro {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.page-intro h1 {
+    font-size: clamp(1.65rem, 7vw, 2.2rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.page-intro h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.breadcrumb {
+    padding: 0 0.85rem;
+    font-size: 0.85rem;
+}
+
+.breadcrumb ol {
+    row-gap: 0.35rem;
+}
+
+footer {
+    padding: 1.1rem 1rem;
+}
+
+footer nav ul {
+    justify-content: center;
+    gap: 0.75rem 1rem;
+}
+
+footer nav li,
+footer p {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media only screen and (min-width: 576px) {
+    body {
+        padding-top: 135px;
+    }
+
+    .header-inner {
+        padding: 0.5rem 1rem;
+    }
+
+    .header-inner img {
+        height: 44px;
+    }
+
+    header nav ul {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    header nav li a {
+        padding: 0.45rem 0.35rem;
+        font-size: 0.85rem;
+    }
+
+    .page-intro {
+        padding: 1rem 1.5rem;
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    body {
+        padding-top: 132px;
+    }
+
+    .header-inner {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .header-inner img {
+        height: 44px;
+    }
+
+    header nav {
+        flex: 1;
+        min-width: 0;
+    }
+
+    header nav ul {
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    header nav li a {
+        padding: 0.4rem 0.55rem;
+        font-size: 0.8rem;
+    }
+
+    .page-intro h1 {
+        font-size: 2.3rem;
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    body {
+        padding-top: 75px;
+    }
+
+    .header-inner {
+        padding: 0.5rem 2rem;
+    }
+
+    .header-inner img {
+        height: 48px;
+    }
+
+    header nav {
+        flex: initial;
+    }
+
+    header nav ul {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+
+    header nav li a {
+        padding: 0.5rem 1rem;
+        border-width: 2px;
+        font-size: 1rem;
+    }
+
+    .page-intro {
+        padding: 1em 5em;
+    }
+
+    .page-intro h1 {
+        font-size: 2.5rem;
+    }
+
+    .breadcrumb {
+        padding: 0 1.5rem;
+        font-size: 1rem;
+    }
+}

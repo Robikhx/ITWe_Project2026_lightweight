@@ -18,12 +18,12 @@
     --general-accent-color6: #f8fafc;
     --general-accent-color7: #4a5568;
     --brand-accent: #c59b27;
-    --card-accent1: #fef8ea;
-    --card-accent2: #fef8ea;
-    --card-accent3: #fef8ea;
-    --card-accent4: #fef8ea;
-    --card-accent5: #fef8ea;
-    --card-accent6: #fef8ea;
+    --card-accent1: #ff00c3;
+    --card-accent2: #e5ff00;
+    --card-accent3: #00ff11;
+    --card-accent4: #ff8800;
+    --card-accent5: #00ffc8;
+    --card-accent6: #fb0000;
 }
 
 body {
